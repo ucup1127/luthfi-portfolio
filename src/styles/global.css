@@ -2,8 +2,9 @@
 
 @theme {
   --color-bg: #0b0f14;
-  --color-surface: #131920;
-  --color-line: #222c36;
+  --color-surface: #121821;
+  --color-surface-elevated: #17202b;
+  --color-line: #222c38;
   --color-ink: #f1f5f9;
   --color-muted: #94a3b8;
   --color-accent: #38bdf8;
@@ -11,11 +12,12 @@
 
   --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
   background: var(--color-bg);
 }
 
@@ -30,14 +32,20 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
+h1, h2, h3, h4 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
 
-::selection { background: var(--color-accent); color: var(--color-bg); }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
 
 :focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 summary { list-style: none; }
@@ -46,22 +54,32 @@ summary::-webkit-details-marker { display: none; }
 /* ── Decorative dot grid ── */
 .dot-grid {
   background-image: radial-gradient(circle, var(--color-line) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-size: 20px 20px;
 }
 
 /* ── Card hover lift ── */
 .card-lift {
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
+
 @media (hover: hover) {
-  .card-lift:hover { transform: translateY(-4px); border-color: var(--color-accent); }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 18px 40px -24px rgba(56, 189, 248, 0.25);
+  }
+}
+
+/* ── Filter animation ── */
+.project-card[data-hidden="true"] {
+  display: none;
 }
 
 /* ── Scroll Reveal Animation ── */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
   will-change: opacity, transform;
 }
 
@@ -70,10 +88,9 @@ summary::-webkit-details-marker { display: none; }
   transform: translateY(0);
 }
 
-/* Stagger delay untuk item di dalam grid */
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
 
 /* ── Mobile Menu Animation ── */
 #mobile-nav {
@@ -82,7 +99,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 #mobile-menu[open] #mobile-nav {
-  animation: menuSlideIn 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: menuSlideIn 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
 @keyframes menuSlideIn {

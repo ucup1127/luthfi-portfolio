@@ -4,28 +4,81 @@ import { profile } from '../data/site';
 
 <section id="contact" class="border-t border-line">
   <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-    <div class="reveal">
-      <p class="text-sm text-accent">Contact</p>
-      <h2 class="mt-2 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-        Hiring for a remote junior developer? <span class="text-accent">Let's talk.</span>
+    <div class="reveal rounded-3xl border border-line bg-surface/40 p-7 sm:p-12">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent">Contact</p>
+      <h2 class="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        Looking for a full-stack junior developer who ships? <span class="text-accent">Let's talk.</span>
       </h2>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        I am available for remote junior developer roles (frontend, backend, or full-stack) and collaborative software projects.
+      </p>
 
-      <a
-        href={`mailto:${profile.email}`}
-        class="mt-10 inline-block break-all text-2xl font-semibold text-accent underline decoration-accent/40 underline-offset-8 transition-colors hover:decoration-accent sm:text-4xl"
-      >
-        {profile.email}
-      </a>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition-colors hover:bg-accent-strong"
+        >
+          <span>{profile.email}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m2 6 10 7L22 6"></path>
+          </svg>
+        </a>
 
-      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted">
+        <button
+          id="copy-email-btn"
+          type="button"
+          data-email={profile.email}
+          class="cursor-pointer inline-flex items-center gap-2 rounded-full border border-line bg-bg px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent"
+        >
+          <span id="copy-email-label">Copy email</span>
+        </button>
+
+        <a
+          href={profile.cv}
+          download
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent"
+        >
+          <span>Download CV</span>
+        </a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-line/80 pt-6 text-sm text-muted">
         <li>
-          <a href={profile.github} class="underline underline-offset-4 hover:text-ink" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </li>
-        <li>
-          <a href={profile.cv} class="underline underline-offset-4 hover:text-ink" download>Download CV</a>
+          <a
+            href={profile.github}
+            class="underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub (@ucup1127)
+          </a>
         </li>
         <li>{profile.location}</li>
+        <li class="font-mono text-xs text-muted/90">{profile.timezone}</li>
       </ul>
     </div>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+  const copyLabel = document.getElementById('copy-email-label');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    if (!email || !copyLabel) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyLabel.textContent = 'Copied!';
+      copyBtn.classList.add('border-emerald-500/50', 'text-emerald-300');
+      setTimeout(() => {
+        copyLabel.textContent = 'Copy email';
+        copyBtn.classList.remove('border-emerald-500/50', 'text-emerald-300');
+      }, 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>
