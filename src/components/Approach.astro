@@ -1,25 +1,36 @@
 ---
-import { approach } from '../data/site';
+import { defaultContent as t } from '../data/site';
 ---
 
 <section id="approach" class="border-t border-line bg-surface/25">
-  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-24">
     <div class="reveal">
-      <p class="font-mono text-xs uppercase tracking-widest text-accent">Engineering Approach</p>
-      <h2 class="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-        How I design, build, and deliver software.
+      <p data-i18n="approachSection.eyebrow" class="font-mono text-xs uppercase tracking-widest text-accent">
+        {t.approachSection.eyebrow}
+      </p>
+      <h2 data-i18n="approachSection.title" class="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-5xl">
+        {t.approachSection.title}
       </h2>
     </div>
 
-    <div class="mt-12 grid gap-4 sm:grid-cols-2">
-      {approach.map((item, i) => (
-        <article class={`reveal reveal-delay-${(i % 2) + 1} card-lift rounded-2xl border border-line bg-bg p-6 sm:p-7`}>
+    <div class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2">
+      {t.approachSection.items.map((item, i) => (
+        <article class={`reveal reveal-delay-${(i % 2) + 1} card-lift rounded-2xl border border-line bg-bg p-5 sm:p-7`}>
           <div class="flex items-center justify-between">
-            <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">{item.tag}</p>
+            <p
+              data-i18n={`approachSection.items.${i}.tag`}
+              class="font-mono text-[11px] font-medium uppercase tracking-wider text-accent"
+            >
+              {item.tag}
+            </p>
             <span class="font-mono text-xs text-muted">0{i + 1}</span>
           </div>
-          <h3 class="mt-4 text-xl font-semibold text-ink">{item.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">{item.body}</p>
+          <h3 data-i18n={`approachSection.items.${i}.title`} class="mt-3 text-lg font-semibold text-ink sm:mt-4 sm:text-xl">
+            {item.title}
+          </h3>
+          <p data-i18n={`approachSection.items.${i}.body`} class="mt-2.5 text-sm leading-relaxed text-muted sm:mt-3 sm:text-base">
+            {item.body}
+          </p>
         </article>
       ))}
     </div>

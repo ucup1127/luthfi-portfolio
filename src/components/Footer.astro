@@ -1,13 +1,15 @@
 ---
-import { profile } from '../data/site';
+import { profile, defaultContent as t } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted/80 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <p>&copy; {year} {profile.name}. Built with Astro &amp; Tailwind CSS.</p>
-    <a href="#top" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted transition-colors hover:text-accent">
-      <span>Back to top</span>
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-7 text-center text-xs text-muted/80 sm:flex-row sm:px-8 sm:py-8 sm:text-left sm:text-sm">
+    <p>
+      &copy; {year} {profile.name}. <span data-i18n="footer.builtWith">{t.footer.builtWith}</span>
+    </p>
+    <a href="#top" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
+      <span data-i18n="footer.backToTop">{t.footer.backToTop}</span>
       <span aria-hidden="true">↑</span>
     </a>
   </div>

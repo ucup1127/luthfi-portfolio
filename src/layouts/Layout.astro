@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { profile } from '../data/site';
+import { defaultContent, translations } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,18 +8,18 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — ${profile.role}`,
-  description = profile.description,
+  title = defaultContent.meta.title,
+  description = defaultContent.meta.description,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0f14" />
@@ -41,7 +41,90 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <body class="min-h-screen antialiased">
     <slot />
 
+    <script id="i18n-bundle" type="application/json" set:html={JSON.stringify(translations)}></script>
+
     <script>
+      type Lang = 'en' | 'id';
+
+      const STORAGE_KEY = 'portfolio-lang';
+      const bundleEl = document.getElementById('i18n-bundle');
+      const bundle = bundleEl?.textContent ? JSON.parse(bundleEl.textContent) : null;
+
+      function getByPath(obj: Record<string, unknown>, path: string): string | undefined {
+        const result = path.split('.').reduce<unknown>((acc, key) => {
+          if (acc !== null && typeof acc === 'object') {
+            return (acc as Record<string, unknown>)[key];
+          }
+          return undefined;
+        }, obj);
+        return typeof result === 'string' ? result : undefined;
+      }
+
+      function applyLanguage(lang: Lang) {
+        if (!bundle || !bundle[lang]) return;
+        const dict = bundle[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.lang = lang;
+
+        const metaTitle = getByPath(dict, 'meta.title');
+        if (metaTitle) document.title = metaTitle;
+        const metaDesc = getByPath(dict, 'meta.description');
+        const descTag = document.querySelector('meta[name="description"]');
+        if (metaDesc && descTag) descTag.setAttribute('content', metaDesc);
+
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (!key) return;
+          const val = getByPath(dict, key);
+          if (val !== undefined) el.textContent = val;
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (!key) return;
+          const val = getByPath(dict, key);
+          if (val !== undefined) el.innerHTML = val;
+        });
+
+        document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+          const isActive = btn.dataset.langBtn === lang;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch {
+          // Ignore storage errors in private browsing
+        }
+
+        window.dispatchEvent(new CustomEvent('portfolio-lang-change', { detail: { lang, dict } }));
+      }
+
+      (window as unknown as Record<string, unknown>).__setPortfolioLang = applyLanguage;
+      (window as unknown as Record<string, unknown>).__getPortfolioLang = (): Lang =>
+        document.documentElement.dataset.lang === 'id' ? 'id' : 'en';
+
+      // Bind switcher buttons
+      document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.langBtn === 'id' ? 'id' : 'en';
+          applyLanguage(target);
+        });
+      });
+
+      // Default is always English unless user explicitly switched to 'id' previously
+      let initialLang: Lang = 'en';
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'id') initialLang = 'id';
+      } catch {
+        initialLang = 'en';
+      }
+      if (initialLang === 'id') {
+        applyLanguage('id');
+      }
+
+      // Scroll reveal observer
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -51,7 +134,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
       );
 
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));

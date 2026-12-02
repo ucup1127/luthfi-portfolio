@@ -1,30 +1,38 @@
 ---
-import { skills } from '../data/site';
+import { defaultContent as t } from '../data/site';
 ---
 
 <section id="skills" class="border-t border-line">
-  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-    <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-24">
+    <div class="reveal flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-accent">Toolbox</p>
-        <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Skills & Stack</h2>
+        <p data-i18n="skillsSection.eyebrow" class="font-mono text-xs uppercase tracking-widest text-accent">
+          {t.skillsSection.eyebrow}
+        </p>
+        <h2 data-i18n="skillsSection.title" class="mt-2 text-2xl font-semibold tracking-tight sm:text-5xl">
+          {t.skillsSection.title}
+        </h2>
       </div>
-      <p class="max-w-md text-sm text-muted">
-        Technologies I use across frontend interfaces, backend APIs, relational data modeling, and automated tooling.
+      <p data-i18n="skillsSection.subtitle" class="max-w-md text-sm text-muted">
+        {t.skillsSection.subtitle}
       </p>
     </div>
 
-    <div class="mt-12 grid gap-4 md:grid-cols-2">
-      {skills.map((group, idx) => (
-        <article class={`reveal reveal-delay-${(idx % 2) + 1} rounded-2xl border border-line bg-surface/35 p-6 sm:p-7`}>
+    <div class="mt-8 grid gap-4 sm:mt-12 md:grid-cols-2">
+      {t.skillsSection.groups.map((group, idx) => (
+        <article class={`reveal reveal-delay-${(idx % 2) + 1} rounded-2xl border border-line bg-surface/35 p-5 sm:p-7`}>
           <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-lg font-semibold text-ink">{group.group}</h3>
+            <h3 data-i18n={`skillsSection.groups.${idx}.group`} class="text-base font-semibold text-ink sm:text-lg">
+              {group.group}
+            </h3>
             <span class="font-mono text-xs text-accent">0{idx + 1}</span>
           </div>
-          <p class="mt-1 text-xs text-muted">{group.summary}</p>
-          <ul class="mt-5 flex flex-wrap gap-2">
+          <p data-i18n={`skillsSection.groups.${idx}.summary`} class="mt-1 text-xs text-muted">
+            {group.summary}
+          </p>
+          <ul class="mt-4 flex flex-wrap gap-2 sm:mt-5">
             {group.items.map((item) => (
-              <li class="rounded-full border border-line bg-bg px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent sm:text-sm">
+              <li class="rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent sm:px-3.5 sm:text-sm">
                 {item}
               </li>
             ))}

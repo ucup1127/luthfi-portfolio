@@ -1,36 +1,48 @@
 ---
-import { about, profile, stats } from '../data/site';
+import { defaultContent as t } from '../data/site';
 ---
 
 <section id="about" class="border-t border-line bg-surface/20">
-  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-    <div class="reveal grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-start">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-24">
+    <div class="reveal grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-12">
       <div class="md:sticky md:top-24">
-        <p class="font-mono text-xs uppercase tracking-widest text-accent">About Me</p>
-        <h2 class="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          An engineer who ships the <span class="text-accent">whole system</span>.
-        </h2>
+        <p data-i18n="aboutSection.eyebrow" class="font-mono text-xs uppercase tracking-widest text-accent">
+          {t.aboutSection.eyebrow}
+        </p>
+        <h2
+          data-i18n-html="aboutSection.headingHtml"
+          class="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-5xl"
+          set:html={t.aboutSection.headingHtml}
+        />
 
-        <div class="mt-6 rounded-2xl border border-line bg-surface/70 p-4 text-xs">
-          <p class="font-mono uppercase tracking-wider text-accent">Education</p>
-          <p class="mt-1.5 text-sm font-semibold text-ink">{profile.university}</p>
-          <p class="mt-1 text-muted">Software Engineering Track · Semester 7 · {profile.location}</p>
+        <div class="mt-5 rounded-2xl border border-line bg-surface/75 p-4 text-xs sm:mt-6">
+          <p data-i18n="aboutSection.educationLabel" class="font-mono text-[11px] uppercase tracking-wider text-accent">
+            {t.aboutSection.educationLabel}
+          </p>
+          <p data-i18n="aboutSection.university" class="mt-1.5 text-sm font-semibold text-ink sm:text-base">
+            {t.aboutSection.university}
+          </p>
+          <p data-i18n="aboutSection.majorDetail" class="mt-1 text-muted">
+            {t.aboutSection.majorDetail}
+          </p>
         </div>
       </div>
 
-      <div class="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
-        {about.map((paragraph) => (
-          <p>{paragraph}</p>
+      <div class="space-y-4 text-sm leading-relaxed text-muted sm:space-y-5 sm:text-lg">
+        {t.aboutSection.paragraphs.map((paragraph, idx) => (
+          <p data-i18n={`aboutSection.paragraphs.${idx}`}>{paragraph}</p>
         ))}
       </div>
     </div>
 
     <!-- Impact Metrics -->
-    <dl class="reveal mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
-      {stats.map((stat) => (
-        <div class="flex flex-col justify-center bg-bg p-5 sm:p-8">
-          <dd class="text-3xl font-semibold text-accent sm:text-5xl">{stat.value}</dd>
-          <dt class="mt-2 text-xs leading-snug text-muted sm:text-sm">{stat.label}</dt>
+    <dl class="reveal mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 lg:grid-cols-4">
+      {t.aboutSection.stats.map((stat, idx) => (
+        <div class="flex flex-col justify-center bg-bg p-4 sm:p-8">
+          <dd class="text-2xl font-semibold text-accent sm:text-4xl lg:text-5xl">{stat.value}</dd>
+          <dt data-i18n={`aboutSection.stats.${idx}.label`} class="mt-1.5 text-xs leading-snug text-muted sm:mt-2 sm:text-sm">
+            {stat.label}
+          </dt>
         </div>
       ))}
     </dl>
