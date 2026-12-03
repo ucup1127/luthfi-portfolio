@@ -5,11 +5,15 @@ import { defaultContent, translations } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  metaTitleKey?: string;
+  metaDescriptionKey?: string;
 }
 
 const {
   title = defaultContent.meta.title,
   description = defaultContent.meta.description,
+  metaTitleKey = 'meta.title',
+  metaDescriptionKey = 'meta.description',
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -38,7 +42,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen antialiased">
+  <body
+    class="min-h-screen antialiased"
+    data-meta-title-key={metaTitleKey}
+    data-meta-desc-key={metaDescriptionKey}
+  >
     <slot />
 
     <script id="i18n-bundle" type="application/json" set:html={JSON.stringify(translations)}></script>
@@ -67,9 +75,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         document.documentElement.lang = lang;
         document.documentElement.dataset.lang = lang;
 
-        const metaTitle = getByPath(dict, 'meta.title');
+        const titleKey = document.body.dataset.metaTitleKey || 'meta.title';
+        const descKey = document.body.dataset.metaDescKey || 'meta.description';
+        const metaTitle = getByPath(dict, titleKey);
         if (metaTitle) document.title = metaTitle;
-        const metaDesc = getByPath(dict, 'meta.description');
+        const metaDesc = getByPath(dict, descKey);
         const descTag = document.querySelector('meta[name="description"]');
         if (metaDesc && descTag) descTag.setAttribute('content', metaDesc);
 
@@ -85,6 +95,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           if (!key) return;
           const val = getByPath(dict, key);
           if (val !== undefined) el.innerHTML = val;
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-i18n-en]').forEach((el) => {
+          const val = lang === 'id' ? el.dataset.i18nId : el.dataset.i18nEn;
+          if (val !== undefined) el.textContent = val;
+        });
+
+        document.querySelectorAll<HTMLInputElement>('[data-placeholder-en]').forEach((el) => {
+          const val = lang === 'id' ? el.dataset.placeholderId : el.dataset.placeholderEn;
+          if (val !== undefined) el.placeholder = val;
         });
 
         document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {

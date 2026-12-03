@@ -1,5 +1,12 @@
 ---
 import { defaultContent as t } from '../data/site';
+import {
+  getAllProjects,
+  getFeaturedProjects,
+  getProjectLinks,
+  resolveTextPair,
+} from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
 
 const shotModules = import.meta.glob('/src/assets/projects/mtsmuhbms-*.{png,jpg,jpeg,webp}', {
   eager: true,
@@ -8,27 +15,16 @@ const shotModules = import.meta.glob('/src/assets/projects/mtsmuhbms-*.{png,jpg,
 }) as Record<string, string>;
 const shots = Object.keys(shotModules).sort().map((k) => shotModules[k]);
 
-const categories = [
-  { id: 'all', key: 'projectsSection.filterAll', label: t.projectsSection.filterAll, count: t.selectedProjects.length },
-  {
-    id: 'web',
-    key: 'projectsSection.filterWeb',
-    label: t.projectsSection.filterWeb,
-    count: t.selectedProjects.filter((p) => p.category === 'web').length,
-  },
-  {
-    id: 'mobile',
-    key: 'projectsSection.filterMobile',
-    label: t.projectsSection.filterMobile,
-    count: t.selectedProjects.filter((p) => p.category === 'mobile').length,
-  },
-  {
-    id: 'tooling',
-    key: 'projectsSection.filterTooling',
-    label: t.projectsSection.filterTooling,
-    count: t.selectedProjects.filter((p) => p.category === 'tooling').length,
-  },
-];
+const totalCount = getAllProjects().length;
+const { flagship, items: featuredItems } = getFeaturedProjects(4);
+
+const flagshipTitle = flagship ? resolveTextPair(flagship.title) : null;
+const flagshipBadge = flagship ? resolveTextPair(flagship.badge) : null;
+const flagshipContext = flagship ? resolveTextPair(flagship.context) : null;
+const flagshipRole = flagship ? resolveTextPair(flagship.role) : null;
+const flagshipDescription = flagship ? resolveTextPair(flagship.description) : null;
+const flagshipHighlights = flagship ? (flagship.highlights ?? []).map((h) => resolveTextPair(h)) : [];
+const flagshipLinks = flagship ? getProjectLinks(flagship) : [];
 ---
 
 <section id="projects" class="border-t border-line">
@@ -47,297 +43,206 @@ const categories = [
       </p>
     </div>
 
-    <!-- Featured Case Study: MTSMUHBMS -->
-    <article class="reveal reveal-delay-1 card-lift mt-8 grid gap-6 rounded-2xl border border-line bg-surface/40 p-4 sm:mt-12 sm:gap-8 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center">
-      <div class="min-w-0 lg:col-span-5">
-        <div class="flex flex-wrap items-center gap-2">
-          <span
-            data-i18n="featured.eyebrow"
-            class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[11px] font-medium text-accent"
-          >
-            {t.featured.eyebrow}
-          </span>
-          <span
-            data-i18n="featured.badge"
-            class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300"
-          >
-            {t.featured.badge}
-          </span>
-        </div>
-
-        <h3 data-i18n="featured.name" class="mt-4 text-xl font-semibold sm:text-3xl">{t.featured.name}</h3>
-        <p data-i18n="featured.tagline" class="mt-2 text-sm font-medium text-ink/90 sm:text-base">{t.featured.tagline}</p>
-        <p data-i18n="featured.role" class="mt-1 font-mono text-[11px] text-muted sm:text-xs">{t.featured.role}</p>
-
-        <p data-i18n="featured.summary" class="mt-4 text-sm leading-relaxed text-muted">{t.featured.summary}</p>
-
-        <ul class="mt-4 space-y-2 text-xs text-muted sm:mt-5 sm:space-y-2.5 sm:text-sm">
-          {t.featured.highlights.map((item, idx) => (
-            <li class="flex gap-2.5 leading-relaxed sm:gap-3">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent sm:mt-2" aria-hidden="true"></span>
-              <span data-i18n={`featured.highlights.${idx}`}>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-          {t.featured.stack.map((tech) => (
-            <li class="rounded-md border border-line bg-bg/70 px-2.5 py-1 font-mono text-[11px] text-muted">
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        <div class="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
-          {t.featured.links.map((link, idx) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={
-                link.kind === 'primary'
-                  ? 'inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-bg transition-colors hover:bg-accent-strong'
-                  : 'inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-bg/60 px-5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent'
-              }
+    <!-- Flagship Featured Case Study -->
+    {flagship && flagshipTitle && flagshipDescription && (
+      <article class="reveal reveal-delay-1 card-lift mt-8 grid gap-6 rounded-2xl border border-line bg-surface/40 p-4 sm:mt-12 sm:gap-8 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div class="min-w-0 lg:col-span-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              data-i18n="projectsSection.featuredEyebrow"
+              class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[11px] font-medium text-accent"
             >
-              <span data-i18n={`featured.links.${idx}.label`}>{link.label}</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- Browser Mockup Frame -->
-      <div class="min-w-0 lg:col-span-7">
-        <div class="overflow-hidden rounded-xl border border-line bg-bg shadow-2xl sm:rounded-2xl">
-          <div class="flex items-center justify-between gap-2 border-b border-line bg-surface px-3 py-2 sm:px-4 sm:py-2.5">
-            <div class="flex shrink-0 items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
-            </div>
-            <a
-              href="https://mtsmuhbms.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="truncate rounded-md border border-line bg-bg px-3 py-0.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
-            >
-              mtsmuhbms.id
-            </a>
-            <span class="hidden w-10 sm:inline-block"></span>
+              {t.projectsSection.featuredEyebrow}
+            </span>
+            {flagshipBadge?.en && (
+              <span
+                data-i18n-en={flagshipBadge.en}
+                data-i18n-id={flagshipBadge.id}
+                class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300"
+              >
+                {flagshipBadge.en}
+              </span>
+            )}
           </div>
 
-          {shots.length > 0 ? (
-            <div class="grid gap-2 p-2 sm:grid-cols-2">
-              {shots.slice(0, 5).map((src, i) => (
-                <figure class={`overflow-hidden rounded-lg border border-line/70 bg-surface sm:rounded-xl ${i === 0 ? 'sm:col-span-2' : ''}`}>
-                  <img
-                    src={src}
-                    alt={`MTSMUHBMS interface preview ${i + 1}`}
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    class="h-auto w-full object-cover"
-                  />
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <div class="flex aspect-[16/10] items-center justify-center bg-surface text-sm text-muted">
-              Screenshots coming soon
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
-
-    <!-- Filterable Project Grid -->
-    <div class="reveal mt-12 sm:mt-16">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h3 data-i18n="projectsSection.portfolioTitle" class="text-xl font-semibold tracking-tight sm:text-3xl">
-            {t.projectsSection.portfolioTitle}
+          <h3
+            data-i18n-en={flagshipTitle.en}
+            data-i18n-id={flagshipTitle.id}
+            class="mt-4 text-xl font-semibold sm:text-3xl"
+          >
+            {flagshipTitle.en}
           </h3>
-          <p data-i18n="projectsSection.portfolioSubtitle" class="mt-1 text-xs text-muted sm:text-sm">
-            {t.projectsSection.portfolioSubtitle}
+
+          {flagshipContext?.en && (
+            <p
+              data-i18n-en={flagshipContext.en}
+              data-i18n-id={flagshipContext.id}
+              class="mt-2 text-sm font-medium text-ink/90 sm:text-base"
+            >
+              {flagshipContext.en}
+            </p>
+          )}
+
+          {flagshipRole?.en && (
+            <p
+              data-i18n-en={flagshipRole.en}
+              data-i18n-id={flagshipRole.id}
+              class="mt-1 font-mono text-[11px] text-muted sm:text-xs"
+            >
+              {flagshipRole.en}
+            </p>
+          )}
+
+          <p
+            data-i18n-en={flagshipDescription.en}
+            data-i18n-id={flagshipDescription.id}
+            class="mt-4 text-sm leading-relaxed text-muted"
+          >
+            {flagshipDescription.en}
           </p>
+
+          {flagshipHighlights.length > 0 && (
+            <ul class="mt-4 space-y-2 text-xs text-muted sm:mt-5 sm:space-y-2.5 sm:text-sm">
+              {flagshipHighlights.slice(0, 3).map((item) => (
+                <li class="flex gap-2.5 leading-relaxed sm:gap-3">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent sm:mt-2" aria-hidden="true"></span>
+                  <span data-i18n-en={item.en} data-i18n-id={item.id}>
+                    {item.en}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+            {flagship.stack.map((tech) => (
+              <li class="rounded-md border border-line bg-bg/70 px-2.5 py-1 font-mono text-[11px] text-muted">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
+            {flagshipLinks.map((link) => {
+              const label = resolveTextPair(link.label);
+              const displayLabel =
+                link.kind === 'primary' ? { en: 'Live Site', id: 'Buka Website' } : label;
+              return (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={
+                    link.kind === 'primary'
+                      ? 'inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-bg transition-colors hover:bg-accent-strong'
+                      : 'inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-bg/60 px-5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent'
+                  }
+                >
+                  <span data-i18n-en={displayLabel.en} data-i18n-id={displayLabel.id}>
+                    {displayLabel.en}
+                  </span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              );
+            })}
+          </div>
         </div>
 
-        <div
-          class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-          role="tablist"
-          aria-label="Filter projects by category"
-        >
-          {categories.map((cat, idx) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-filter={cat.id}
-              class={`filter-btn shrink-0 cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:py-1.5 ${
-                idx === 0
-                  ? 'border-accent bg-accent text-bg'
-                  : 'border-line bg-surface/60 text-muted hover:border-accent/50 hover:text-ink'
-              }`}
-            >
-              <span data-i18n={cat.key}>{cat.label}</span>
-              <span class="ml-1 opacity-75">({cat.count})</span>
-            </button>
+        <!-- Browser Mockup Frame -->
+        <div class="min-w-0 lg:col-span-7">
+          <div class="overflow-hidden rounded-xl border border-line bg-bg shadow-2xl sm:rounded-2xl">
+            <div class="flex items-center justify-between gap-2 border-b border-line bg-surface px-3 py-2 sm:px-4 sm:py-2.5">
+              <div class="flex shrink-0 items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+              </div>
+              <a
+                href={flagship.liveUrl ?? 'https://mtsmuhbms.id'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="truncate rounded-md border border-line bg-bg px-3 py-0.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
+              >
+                mtsmuhbms.id
+              </a>
+              <span class="hidden w-10 sm:inline-block"></span>
+            </div>
+
+            {shots.length > 0 ? (
+              <div class="grid gap-2 p-2 sm:grid-cols-2">
+                {shots.slice(0, 5).map((src, i) => (
+                  <figure class={`overflow-hidden rounded-lg border border-line/70 bg-surface sm:rounded-xl ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                    <img
+                      src={src}
+                      alt={`MTSMUHBMS interface preview ${i + 1}`}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="h-auto w-full object-cover"
+                    />
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div class="flex aspect-[16/10] items-center justify-center bg-surface text-sm text-muted">
+                Screenshots coming soon
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+    )}
+
+    <!-- Featured Projects Grid (capped at 3 cards alongside flagship = 4 total) -->
+    {featuredItems.length > 0 && (
+      <div class="reveal mt-10 sm:mt-14">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h3 data-i18n="projectsSection.featuredGridTitle" class="text-xl font-semibold tracking-tight sm:text-2xl">
+              {t.projectsSection.featuredGridTitle}
+            </h3>
+            <p data-i18n="projectsSection.featuredGridSubtitle" class="mt-1 text-xs text-muted sm:text-sm">
+              {t.projectsSection.featuredGridSubtitle}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {featuredItems.map((project) => (
+            <ProjectCard project={project} variant="featured" />
           ))}
         </div>
       </div>
+    )}
 
-      <div id="projects-grid" class="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
-        {t.selectedProjects.map((project, pIdx) => (
-          <article
-            data-category={project.category}
-            class="project-card card-lift flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface/35 p-4 sm:p-6"
-          >
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  data-i18n={`selectedProjects.${pIdx}.categoryLabel`}
-                  class="font-mono text-[11px] uppercase tracking-wider text-accent"
-                >
-                  {project.categoryLabel}
-                </span>
-                <span
-                  data-i18n={`selectedProjects.${pIdx}.badge`}
-                  class="rounded-full border border-line bg-bg/80 px-2.5 py-0.5 font-mono text-[11px] text-muted"
-                >
-                  {project.badge}
-                </span>
-              </div>
-
-              <h4 data-i18n={`selectedProjects.${pIdx}.name`} class="mt-3 text-xl font-semibold text-ink sm:text-2xl">
-                {project.name}
-              </h4>
-              <p data-i18n={`selectedProjects.${pIdx}.context`} class="mt-1 text-xs font-medium text-muted">
-                {project.context}
-              </p>
-
-              <p data-i18n={`selectedProjects.${pIdx}.description`} class="mt-3 text-sm leading-relaxed text-muted">
-                {project.description}
-              </p>
-
-              <ul class="mt-4 space-y-2 text-xs leading-relaxed text-muted sm:text-[13px]">
-                {project.highlights.map((item, hIdx) => (
-                  <li class="flex gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true"></span>
-                    <span data-i18n={`selectedProjects.${pIdx}.highlights.${hIdx}`}>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="mt-5 border-t border-line/80 pt-4 sm:mt-6 sm:pt-5">
-              <div class="flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span class="rounded-md border border-line bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-muted">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div class="mt-4 flex flex-wrap gap-2">
-                {project.links.map((link, lIdx) => (
-                  <a
-                    href={link.href}
-                    download={link.download ? true : undefined}
-                    target={link.download ? undefined : '_blank'}
-                    rel={link.download ? undefined : 'noopener noreferrer'}
-                    class={
-                      link.kind === 'primary'
-                        ? 'inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-bg transition-colors hover:bg-accent-strong'
-                        : link.kind === 'download'
-                          ? 'inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20'
-                          : 'inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-bg/60 px-4 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent'
-                    }
-                  >
-                    {link.kind === 'download' ? (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" x2="12" y1="15" y2="3"></line>
-                      </svg>
-                    ) : (
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17 17 7"></path>
-                        <path d="M7 7h10v10"></path>
-                      </svg>
-                    )}
-                    <span data-i18n={`selectedProjects.${pIdx}.links.${lIdx}.label`}>{link.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-
-    <!-- Additional Research, Automation & Community Work -->
-    <div class="reveal mt-12 sm:mt-16">
-      <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
-        <h3 data-i18n="projectsSection.additionalTitle" class="text-lg font-semibold tracking-tight sm:text-2xl">
-          {t.projectsSection.additionalTitle}
+    <!-- CTA Banner to Full Archive (/projects) -->
+    <div class="reveal mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-surface/35 p-5 sm:mt-12 sm:flex-row sm:items-center sm:p-7">
+      <div class="max-w-xl">
+        <h3 data-i18n="projectsSection.exploreAllTitle" class="text-base font-semibold text-ink sm:text-lg">
+          {t.projectsSection.exploreAllTitle}
         </h3>
-        <p data-i18n="projectsSection.additionalSubtitle" class="font-mono text-xs text-muted">
-          {t.projectsSection.additionalSubtitle}
+        <p data-i18n="projectsSection.exploreAllDesc" class="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
+          {t.projectsSection.exploreAllDesc}
         </p>
       </div>
 
-      <ul class="mt-5 grid gap-4 md:grid-cols-3">
-        {t.otherProjects.map((project, oIdx) => (
-          <li class="card-lift flex flex-col justify-between rounded-2xl border border-line bg-surface/25 p-4 sm:p-5">
-            <div>
-              <p data-i18n={`otherProjects.${oIdx}.name`} class="text-base font-semibold text-ink">{project.name}</p>
-              <p data-i18n={`otherProjects.${oIdx}.context`} class="mt-1 font-mono text-[11px] text-accent/90">
-                {project.context}
-              </p>
-              <p data-i18n={`otherProjects.${oIdx}.description`} class="mt-3 text-sm leading-relaxed text-muted">
-                {project.description}
-              </p>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span class="rounded-md border border-line bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-muted">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <a
+        href="/projects"
+        class="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-xs font-semibold text-bg transition-colors hover:bg-accent-strong sm:w-auto sm:text-sm"
+      >
+        <span
+          data-i18n-en={`Explore All Projects (${totalCount})`}
+          data-i18n-id={`Lihat Semua Proyek (${totalCount})`}
+        >
+          Explore All Projects ({totalCount})
+        </span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
     </div>
   </div>
 </section>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.project-card');
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter || 'all';
-
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-        b.classList.toggle('border-accent', active);
-        b.classList.toggle('bg-accent', active);
-        b.classList.toggle('text-bg', active);
-        b.classList.toggle('border-line', !active);
-        b.classList.toggle('bg-surface/60', !active);
-        b.classList.toggle('text-muted', !active);
-      });
-
-      cards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.setAttribute('data-hidden', match ? 'false' : 'true');
-      });
-    });
-  });
-</script>

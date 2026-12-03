@@ -35,46 +35,6 @@ export const techStrip = [
   'Docker',
 ];
 
-export type ProjectCategory = 'web' | 'mobile' | 'tooling';
-
-export type ProjectLink = {
-  label: string;
-  href: string;
-  kind?: 'primary' | 'secondary' | 'download';
-  download?: boolean;
-};
-
-export type FeaturedProject = {
-  eyebrow: string;
-  name: string;
-  badge: string;
-  tagline: string;
-  role: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-  links: ProjectLink[];
-};
-
-export type SelectedProject = {
-  name: string;
-  category: ProjectCategory;
-  categoryLabel: string;
-  badge: string;
-  context: string;
-  description: string;
-  highlights: string[];
-  tags: string[];
-  links: ProjectLink[];
-};
-
-export type AdditionalProject = {
-  name: string;
-  context: string;
-  description: string;
-  tags: string[];
-};
-
 export type SkillGroup = {
   group: string;
   summary: string;
@@ -120,18 +80,26 @@ export type SiteContent = {
     eyebrow: string;
     title: string;
     subtitle: string;
-    portfolioTitle: string;
-    portfolioSubtitle: string;
-    filterAll: string;
-    filterWeb: string;
-    filterMobile: string;
-    filterTooling: string;
-    additionalTitle: string;
-    additionalSubtitle: string;
+    featuredEyebrow: string;
+    featuredGridTitle: string;
+    featuredGridSubtitle: string;
+    exploreAllTitle: string;
+    exploreAllDesc: string;
+    exploreAllCta: string;
   };
-  featured: FeaturedProject;
-  selectedProjects: SelectedProject[];
-  otherProjects: AdditionalProject[];
+  projectsArchive: {
+    metaTitle: string;
+    metaDescription: string;
+    backHome: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    emptyTitle: string;
+    emptySubtitle: string;
+    resetFilters: string;
+  };
   aboutSection: {
     eyebrow: string;
     headingHtml: string;
@@ -192,166 +160,42 @@ const en: SiteContent = {
     subtitle:
       '7th-semester Informatics student at Universitas Muhammadiyah Purwokerto. I design, build, and deploy complete software — from multi-tenant school platforms and PHP attendance systems to offline P2P apps and Python OSINT tools.',
     proof1: '5 Schools Live',
-    proof2: '6+ Shipped Apps',
+    proof2: '11+ Shipped Projects',
     proof3: 'Informatics · Sem 7',
     ctaProjects: 'Explore projects',
     ctaCv: 'Download CV',
     activeFocusLabel: 'Active Focus',
-    activeFocusValue: 'MTSMUHBMS · Zensi · Zirla',
+    activeFocusValue: 'Aegis Vault · Nexa Lang · MTSMUHBMS',
     photoFallback: 'Photo coming soon',
   },
   techStripLabel: 'Core Technologies & Ecosystem',
   projectsSection: {
-    eyebrow: 'Selected Work',
+    eyebrow: 'Featured Work',
     title: "Projects I've Built & Shipped",
     subtitle:
-      'Production school systems, offline-first peer-to-peer communication, OSINT reconnaissance, and full-stack web applications.',
-    portfolioTitle: 'Software & App Portfolio',
-    portfolioSubtitle: 'Filter by domain to inspect architecture, stack, live demos, and source code.',
-    filterAll: 'All Projects',
-    filterWeb: 'Full-Stack Web',
-    filterMobile: 'Mobile & P2P',
-    filterTooling: 'Security & EdTech',
-    additionalTitle: 'Research, Automation & Community Builds',
-    additionalSubtitle: 'Data pipelines & embedded prototypes',
+      'Flagship production systems, zero-knowledge security tools, programming languages, and offline-first peer-to-peer apps.',
+    featuredEyebrow: 'Featured Case Study',
+    featuredGridTitle: 'More Featured Builds',
+    featuredGridSubtitle: 'Recent highlights — view the full catalog for all projects, filters, and search.',
+    exploreAllTitle: 'Want to see the rest of my work?',
+    exploreAllDesc: 'Browse the full archive including academic systems, OSINT tools, data pipelines, and daily 1 Day 1 Project builds.',
+    exploreAllCta: 'Explore All Projects',
   },
-  featured: {
-    eyebrow: 'Featured Case Study',
-    name: 'MTSMUHBMS — Muhapati Library',
-    badge: 'Production · 5 Schools',
-    tagline:
-      'Multi-tenant digital library platform actively used by five Muhammadiyah junior high schools in Banyumas.',
-    role: 'Sole Developer · Architecture, UI & Deployment',
-    summary:
-      'Built end-to-end so each school operates its own isolated workspace — users, catalog, physical loans, and fines — while a super admin oversees every tenant, backups, and system logs from one control plane.',
-    highlights: [
-      'Multi-tenant isolation: separate school workspaces for students, books, loans, galleries, and profiles.',
-      'Dual catalog workflow: authenticated PDF digital reader plus physical book lending with barcodes, extensions, and fines.',
-      'Role-based access across Visitor, Student, School Admin, and Super Admin with activity & audit logs.',
-      'Bulk import/export tooling, maintenance mode controls, and automated database backup endpoints.',
-    ],
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma 7', 'PostgreSQL', 'Tailwind CSS 4'],
-    links: [
-      { label: 'Live Site', href: 'https://mtsmuhbms.id', kind: 'primary' },
-      { label: 'GitHub', href: 'https://github.com/ucup1127/digital-library-mts', kind: 'secondary' },
-    ],
+  projectsArchive: {
+    metaTitle: 'Projects Archive — Luthfi Yusuf',
+    metaDescription:
+      'Complete archive of web applications, security tools, programming languages, offline P2P apps, and daily 1 Day 1 Project builds by Luthfi Yusuf.',
+    backHome: 'Back to Home',
+    eyebrow: 'Project Archive · 1 Day 1 Project',
+    title: 'All Projects',
+    subtitle:
+      'A searchable, filterable catalog of everything I have built — from production multi-tenant platforms and zero-knowledge vaults to language tooling and community prototypes.',
+    searchPlaceholder: 'Search project name, stack, or keyword...',
+    clearSearch: 'Clear',
+    emptyTitle: 'No matching projects found',
+    emptySubtitle: 'Try a different keyword or switch back to another category.',
+    resetFilters: 'Reset filters',
   },
-  selectedProjects: [
-    {
-      name: 'Zensi',
-      category: 'web',
-      categoryLabel: 'Full-Stack Web',
-      badge: '3-Role Academic System',
-      context: 'School Attendance & Academic Ops Platform',
-      description:
-        'A custom MVC PHP attendance system featuring dedicated interfaces and dashboards for Admins, Teachers, and Students — supporting both self-scan QR check-ins and manual 1-by-1 teacher roll calls.',
-      highlights: [
-        'Separate role-tailored views & layouts for Admin, Teacher (Guru), and Student (Siswa).',
-        'Dual attendance modes: rotating expiring QR scan by students or manual checklist by teachers.',
-        'Teacher self-attendance via camera capture with automated photo watermarking.',
-        'Conflict-checked class schedules, grade promotion, Dompdf PDF recaps, and e-library SSO API.',
-      ],
-      tags: ['PHP 8.2+', 'Custom MVC', 'MySQL / PDO', 'Endroid QR', 'Dompdf', 'JavaScript'],
-      links: [{ label: 'GitHub', href: 'https://github.com/ucup1127/zensi', kind: 'secondary' }],
-    },
-    {
-      name: 'Zirla',
-      category: 'mobile',
-      categoryLabel: 'Mobile & P2P',
-      badge: 'Web PWA + Android APK',
-      context: 'Zero-Internet LAN Peer-to-Peer Chat & Voice',
-      description:
-        'An offline-first communication app engineered for local networks without internet access — delivering encrypted P2P messaging, group chats, voice calls, and walkie-talkie mode on web and Android.',
-      highlights: [
-        'Direct WebRTC peer-to-peer chat, group rooms, voice calls, and push-to-talk walkie-talkie.',
-        'Zero-internet QR code handshake flow backed by a lightweight local WebSocket signaling server.',
-        'Local-first persistence with IndexedDB, client-side Web Crypto, and PIN lock protection.',
-        'Available both as an installable PWA and a compiled Android APK.',
-      ],
-      tags: ['Next.js 15', 'TypeScript', 'WebRTC', 'IndexedDB', 'Tailwind CSS', 'Android APK'],
-      links: [
-        { label: 'Live Demo', href: 'https://zirla.vercel.app/', kind: 'primary' },
-        { label: 'Download APK', href: '/downloads/Zirla.apk', kind: 'download', download: true },
-        { label: 'GitHub', href: 'https://github.com/ucup1127/zirla', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'IllegalWebHunter',
-      category: 'tooling',
-      categoryLabel: 'Security & Tooling',
-      badge: 'OSINT & Web Panel',
-      context: 'Python OSINT & URL Reconnaissance Tool',
-      description:
-        'Modular Python reconnaissance toolkit with a one-click local Web Control Panel and Rich CLI for discovering, normalizing, probing, and risk-scoring suspected illegal Indonesian websites.',
-      highlights: [
-        'Targets online gambling (judol), digital phishing lures, .go.id/.ac.id SEO defacements, and piracy.',
-        'Passive, read-only, size-capped async HTTP probing with strict URL canonicalization and deduplication.',
-        'Real-time Web UI with live progress bar, YAML keyword editor, candidate filters, and CSV/TXT export.',
-      ],
-      tags: ['Python 3.11+', 'httpx', 'BeautifulSoup4', 'Typer', 'Rich', 'PyYAML'],
-      links: [
-        { label: 'GitHub', href: 'https://github.com/ucup1127/IllegalWebHunter', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'Pride Digital Invitation',
-      category: 'web',
-      categoryLabel: 'Full-Stack Web',
-      badge: 'Separated FE + BE',
-      context: 'University Course Project · SaaS Invitation Studio',
-      description:
-        'Full-stack digital invitation builder with decoupled React frontend and Express/Prisma REST API — letting users customize templates, preview on mobile mockups, and complete checkout.',
-      highlights: [
-        '82 ready-to-customize templates spanning 8 categories (Weddings, Graduation, Sempro, Birthdays, etc.).',
-        'Interactive live editor for typography, event schedules, location maps, colors, and background music.',
-        'REST backend with JWT + Google OAuth authentication, Zod validation, Excel export, and Xendit checkout.',
-      ],
-      tags: ['React 18', 'Vite', 'Express.js', 'Prisma', 'Google OAuth', 'Xendit'],
-      links: [
-        { label: 'Live Demo', href: 'https://pride-digitalinvitation.vercel.app/', kind: 'primary' },
-        { label: 'Frontend', href: 'https://github.com/ucup1127/pride-frontend', kind: 'secondary' },
-        { label: 'Backend', href: 'https://github.com/ucup1127/pride-backend', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'Nexus Edu',
-      category: 'tooling',
-      categoryLabel: 'EdTech',
-      badge: 'Learning Companion',
-      context: 'AI-Assisted Study & Learning Application',
-      description:
-        'An interactive learning support application built to help students study more effectively, organize learning materials, and stay consistent with guided study workflows.',
-      highlights: [
-        'Designed around clear student study flows to reduce friction when reviewing materials.',
-        'Built collaboratively with structured prompts and iterative UI refinement for everyday usability.',
-      ],
-      tags: ['Web Application', 'EdTech', 'Study Workflow'],
-      links: [{ label: 'GitHub', href: 'https://github.com/ucup1127/nexus-edu', kind: 'secondary' }],
-    },
-  ],
-  otherProjects: [
-    {
-      name: 'Kobo to SPSS Data Pipeline',
-      context: 'BiC-SMART Research · UMP & Banyumas Regency',
-      description:
-        'Automated Python pipeline that fetches KoboToolbox survey submissions, validates schemas, and exports clean SPSS (.sav) datasets — cutting manual data prep by over 80%.',
-      tags: ['Python', 'pandas', 'pyreadstat'],
-    },
-    {
-      name: 'Bulk Certificate Generator',
-      context: 'Community Service (KKN)',
-      description:
-        'Automated certificate rendering script generating thousands of personalized event certificates directly from spreadsheet rosters.',
-      tags: ['Python', 'Pillow', 'openpyxl'],
-    },
-    {
-      name: 'Ultrasonic Height Meter',
-      context: 'Community Service (KKN)',
-      description:
-        'Hardware prototype using an ultrasonic sensor and LCD display to streamline accurate height checks during village health screenings.',
-      tags: ['Arduino Uno', 'HC-SR04', 'I2C LCD'],
-    },
-  ],
   aboutSection: {
     eyebrow: 'About Me',
     headingHtml: 'An engineer who ships the <span class="text-accent">whole system</span>.',
@@ -364,7 +208,7 @@ const en: SiteContent = {
     ],
     stats: [
       { value: '5', label: 'Schools running MTSMUHBMS in production' },
-      { value: '6+', label: 'Shipped web, mobile & security apps' },
+      { value: '11+', label: 'Shipped web, mobile, security & CLI projects' },
       { value: '80%+', label: 'Manual research prep eliminated' },
       { value: '2+', label: 'Years building end-to-end systems' },
     ],
@@ -465,166 +309,42 @@ const id: SiteContent = {
     subtitle:
       'Mahasiswa Teknik Informatika semester 7 di Universitas Muhammadiyah Purwokerto. Saya merancang, membangun, dan men-deploy sistem secara utuh — mulai dari platform sekolah multi-tenant dan sistem presensi PHP hingga aplikasi chat P2P offline serta tool OSINT Python.',
     proof1: '5 Sekolah Aktif',
-    proof2: '6+ Aplikasi Rilis',
+    proof2: '11+ Proyek Rilis',
     proof3: 'Informatika · Smt 7',
     ctaProjects: 'Lihat proyek',
     ctaCv: 'Unduh CV',
     activeFocusLabel: 'Fokus Aktif',
-    activeFocusValue: 'MTSMUHBMS · Zensi · Zirla',
+    activeFocusValue: 'Aegis Vault · Nexa Lang · MTSMUHBMS',
     photoFallback: 'Foto segera hadir',
   },
   techStripLabel: 'Teknologi & Ekosistem Utama',
   projectsSection: {
-    eyebrow: 'Karya Pilihan',
+    eyebrow: 'Karya Unggulan',
     title: 'Proyek yang Saya Bangun & Rilis',
     subtitle:
-      'Sistem sekolah di lingkungan produksi, aplikasi komunikasi peer-to-peer tanpa internet, tools OSINT, dan aplikasi web full-stack.',
-    portfolioTitle: 'Portofolio Aplikasi & Sistem',
-    portfolioSubtitle: 'Filter berdasarkan kategori untuk melihat arsitektur, stack, demo live, dan kode sumber.',
-    filterAll: 'Semua Proyek',
-    filterWeb: 'Web Full-Stack',
-    filterMobile: 'Mobile & P2P',
-    filterTooling: 'Keamanan & EdTech',
-    additionalTitle: 'Riset, Otomasi & Pengabdian Masyarakat',
-    additionalSubtitle: 'Pipeline data & prototipe perangkat keras',
+      'Sistem sekolah di lingkungan produksi, brankas enkripsi zero-knowledge, bahasa pemrograman, dan aplikasi komunikasi P2P offline.',
+    featuredEyebrow: 'Studi Kasus Utama',
+    featuredGridTitle: 'Proyek Unggulan Lainnya',
+    featuredGridSubtitle: 'Pilihan terbaru — buka halaman arsip untuk melihat seluruh proyek, filter kategori, dan pencarian.',
+    exploreAllTitle: 'Ingin menjelajahi seluruh karya saya?',
+    exploreAllDesc: 'Lihat arsip lengkap termasuk sistem akademik, tool OSINT, pipeline riset data, dan proyek harian tantangan 1 Day 1 Project.',
+    exploreAllCta: 'Lihat Semua Proyek',
   },
-  featured: {
-    eyebrow: 'Studi Kasus Utama',
-    name: 'MTSMUHBMS — Perpustakaan Digital Muhapati',
-    badge: 'Produksi · 5 Sekolah',
-    tagline:
-      'Platform perpustakaan digital multi-tenant yang aktif digunakan oleh lima SMP Muhammadiyah di Banyumas.',
-    role: 'Developer Tunggal · Arsitektur, UI & Deployment',
-    summary:
-      'Dibangun end-to-end agar setiap sekolah memiliki ruang kerja terisolasi — pengguna, katalog, peminjaman fisik, dan denda — sementara super admin mengelola seluruh sekolah, backup, dan log sistem dari satu pusat kendali.',
-    highlights: [
-      'Isolasi multi-tenant: tiap sekolah mengelola data siswa, buku, peminjaman, galeri, dan profil masing-masing.',
-      'Alur katalog ganda: pembaca PDF digital terautentikasi serta peminjaman buku fisik dengan barcode, perpanjangan, dan denda.',
-      'Kontrol akses berbasis peran untuk Pengunjung, Siswa, Admin Sekolah, dan Super Admin lengkap dengan log aktivitas.',
-      'Fitur import/export massal, mode maintenance, serta endpoint backup database otomatis.',
-    ],
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma 7', 'PostgreSQL', 'Tailwind CSS 4'],
-    links: [
-      { label: 'Buka Website', href: 'https://mtsmuhbms.id', kind: 'primary' },
-      { label: 'GitHub', href: 'https://github.com/ucup1127/digital-library-mts', kind: 'secondary' },
-    ],
+  projectsArchive: {
+    metaTitle: 'Arsip Proyek — Luthfi Yusuf',
+    metaDescription:
+      'Daftar lengkap aplikasi web, tool keamanan, bahasa pemrograman, aplikasi P2P offline, serta proyek harian 1 Day 1 Project oleh Luthfi Yusuf.',
+    backHome: 'Kembali ke Beranda',
+    eyebrow: 'Arsip Proyek · 1 Day 1 Project',
+    title: 'Semua Proyek',
+    subtitle:
+      'Katalog lengkap yang dapat dicari dan difilter berdasarkan kategori — mulai dari platform sekolah multi-tenant dan brankas zero-knowledge hingga tooling bahasa pemrograman.',
+    searchPlaceholder: 'Cari nama proyek, teknologi, atau kata kunci...',
+    clearSearch: 'Hapus',
+    emptyTitle: 'Proyek tidak ditemukan',
+    emptySubtitle: 'Coba kata kunci lain atau pilih kategori yang berbeda.',
+    resetFilters: 'Reset filter',
   },
-  selectedProjects: [
-    {
-      name: 'Zensi',
-      category: 'web',
-      categoryLabel: 'Web Full-Stack',
-      badge: 'Sistem 3 Peran',
-      context: 'Sistem Presensi & Operasional Akademik Sekolah',
-      description:
-        'Sistem presensi sekolah berbasis PHP MVC kustom dengan tampilan dan dashboard terpisah untuk Admin, Guru, dan Siswa — mendukung scan QR mandiri oleh siswa maupun presensi manual 1 per 1 oleh guru.',
-      highlights: [
-        'Tampilan dan layout berbeda sesuai peran untuk Admin, Guru, dan Siswa.',
-        'Dua mode presensi: scan QR dinamis berbatas waktu oleh siswa atau checklist manual guru di kelas.',
-        'Presensi mandiri guru menggunakan kamera dengan watermark foto otomatis.',
-        'Jadwal pelajaran anti-bentrok, kenaikan kelas, rekap PDF Dompdf, dan API SSO untuk e-library.',
-      ],
-      tags: ['PHP 8.2+', 'Custom MVC', 'MySQL / PDO', 'Endroid QR', 'Dompdf', 'JavaScript'],
-      links: [{ label: 'GitHub', href: 'https://github.com/ucup1127/zensi', kind: 'secondary' }],
-    },
-    {
-      name: 'Zirla',
-      category: 'mobile',
-      categoryLabel: 'Mobile & P2P',
-      badge: 'Web PWA + APK Android',
-      context: 'Chat & Panggilan Suara P2P Tanpa Internet (LAN)',
-      description:
-        'Aplikasi komunikasi offline-first untuk jaringan lokal tanpa koneksi internet — menghadirkan pesan P2P terenkripsi, grup chat, panggilan suara, dan mode walkie-talkie di web maupun Android.',
-      highlights: [
-        'Chat langsung peer-to-peer WebRTC, grup chat, voice call, dan fitur walkie-talkie.',
-        'Proses pairing QR code tanpa internet dengan server signaling WebSocket lokal.',
-        'Penyimpanan lokal dengan IndexedDB, enkripsi sisi klien Web Crypto, dan kunci PIN.',
-        'Tersedia sebagai PWA web sekaligus file APK Android yang siap dipasang.',
-      ],
-      tags: ['Next.js 15', 'TypeScript', 'WebRTC', 'IndexedDB', 'Tailwind CSS', 'Android APK'],
-      links: [
-        { label: 'Demo Live', href: 'https://zirla.vercel.app/', kind: 'primary' },
-        { label: 'Unduh APK', href: '/downloads/Zirla.apk', kind: 'download', download: true },
-        { label: 'GitHub', href: 'https://github.com/ucup1127/zirla', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'IllegalWebHunter',
-      category: 'tooling',
-      categoryLabel: 'Keamanan & Tooling',
-      badge: 'OSINT & Web Panel',
-      context: 'Tool OSINT & Pengenalan URL Berbasis Python',
-      description:
-        'Toolkit OSINT Python modular dengan Web Control Panel sekali klik dan Rich CLI untuk menemukan, menormalisasi, memeriksa, dan memberi skor risiko pada situs terindikasi ilegal di Indonesia.',
-      highlights: [
-        'Mencakup deteksi judi online (judol), phishing/penipuan digital, defacement SEO domain .go.id/.ac.id/.sch.id, dan pembajakan.',
-        'Pemeriksaan HTTP asinkron pasif (read-only) dengan kanonisasi dan deduplikasi URL ketat.',
-        'Web UI real-time dengan progress bar langsung, editor keyword YAML, filter kandidat, dan ekspor CSV/TXT.',
-      ],
-      tags: ['Python 3.11+', 'httpx', 'BeautifulSoup4', 'Typer', 'Rich', 'PyYAML'],
-      links: [
-        { label: 'GitHub', href: 'https://github.com/ucup1127/IllegalWebHunter', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'Pride Digital Invitation',
-      category: 'web',
-      categoryLabel: 'Web Full-Stack',
-      badge: 'FE + BE Terpisah',
-      context: 'Proyek Tugas Kuliah · Studio Undangan Digital',
-      description:
-        'Platform pembuat undangan digital full-stack dengan frontend React dan REST API Express/Prisma terpisah — pengguna dapat menyesuaikan template, melihat pratinjau mockup HP, dan melakukan checkout.',
-      highlights: [
-        '82 template siap edit dalam 8 kategori acara (Pernikahan, Wisuda, Sempro, Ulang Tahun, dll.).',
-        'Editor interaktif untuk teks, jadwal acara, peta lokasi, warna tema, dan musik latar.',
-        'Backend REST dengan autentikasi JWT + Google OAuth, validasi Zod, ekspor Excel, dan pembayaran Xendit.',
-      ],
-      tags: ['React 18', 'Vite', 'Express.js', 'Prisma', 'Google OAuth', 'Xendit'],
-      links: [
-        { label: 'Demo Live', href: 'https://pride-digitalinvitation.vercel.app/', kind: 'primary' },
-        { label: 'Frontend', href: 'https://github.com/ucup1127/pride-frontend', kind: 'secondary' },
-        { label: 'Backend', href: 'https://github.com/ucup1127/pride-backend', kind: 'secondary' },
-      ],
-    },
-    {
-      name: 'Nexus Edu',
-      category: 'tooling',
-      categoryLabel: 'EdTech',
-      badge: 'Pendamping Belajar',
-      context: 'Aplikasi Bantuan Belajar & Produktivitas Siswa',
-      description:
-        'Aplikasi pendamping belajar interaktif yang dirancang untuk membantu siswa memahami materi lebih efektif, menata catatan belajar, dan menjaga konsistensi belajar.',
-      highlights: [
-        'Dirancang mengikuti alur belajar siswa agar lebih mudah mengulas materi.',
-        'Dibangun secara kolaboratif dengan iterasi antarmuka yang bersih untuk penggunaan harian.',
-      ],
-      tags: ['Aplikasi Web', 'EdTech', 'Alur Belajar'],
-      links: [{ label: 'GitHub', href: 'https://github.com/ucup1127/nexus-edu', kind: 'secondary' }],
-    },
-  ],
-  otherProjects: [
-    {
-      name: 'Pipeline Data Kobo ke SPSS',
-      context: 'Riset BiC-SMART · UMP & Pemkab Banyumas',
-      description:
-        'Pipeline Python otomatis yang mengambil data survei KoboToolbox, memvalidasi skema, dan mengekspor dataset SPSS (.sav) rapi — memangkas waktu olah data manual lebih dari 80%.',
-      tags: ['Python', 'pandas', 'pyreadstat'],
-    },
-    {
-      name: 'Generator Sertifikat Massal',
-      context: 'Kuliah Kerja Nyata (KKN)',
-      description:
-        'Skrip otomasi pembuatan ribuan sertifikat kegiatan secara personal langsung dari data spreadsheet peserta.',
-      tags: ['Python', 'Pillow', 'openpyxl'],
-    },
-    {
-      name: 'Alat Ukur Tinggi Badan Ultrasonik',
-      context: 'Kuliah Kerja Nyata (KKN)',
-      description:
-        'Prototipe perangkat keras berbasis Arduino dengan sensor ultrasonik dan layar LCD untuk membantu pengukuran tinggi badan saat posyandu desa.',
-      tags: ['Arduino Uno', 'HC-SR04', 'I2C LCD'],
-    },
-  ],
   aboutSection: {
     eyebrow: 'Tentang Saya',
     headingHtml: 'Developer yang menuntaskan sistem <span class="text-accent">dari hulu ke hilir</span>.',
@@ -637,7 +357,7 @@ const id: SiteContent = {
     ],
     stats: [
       { value: '5', label: 'Sekolah aktif memakai MTSMUHBMS' },
-      { value: '6+', label: 'Aplikasi web, mobile & tools dirilis' },
+      { value: '11+', label: 'Proyek web, mobile, keamanan & CLI dirilis' },
       { value: '80%+', label: 'Kerja manual riset dipangkas' },
       { value: '2+', label: 'Tahun membangun sistem end-to-end' },
     ],
