@@ -21,6 +21,8 @@ export interface ProjectItem {
   context?: LocalizedText;
   role?: LocalizedText;
   description: LocalizedText;
+  /** Optional heading for the demo guide box (defaults to "Demo Guide" / "Panduan Demo"). */
+  demoNoteTitle?: LocalizedText;
   /** Optional interactive demo instructions displayed as a highlight callout inside the card. */
   demoNote?: LocalizedText;
   highlights?: LocalizedText[];
@@ -79,7 +81,7 @@ export function getProjectLinks(project: ProjectItem): ProjectLink[] {
 
   if (project.liveUrl) {
     links.push({
-      label: { en: 'Live Demo', id: 'Demo Live' },
+      label: { en: 'Live Demo', id: 'Live Demo' },
       href: project.liveUrl,
       kind: 'primary',
     });
@@ -91,7 +93,7 @@ export function getProjectLinks(project: ProjectItem): ProjectLink[] {
 
   if (project.repoUrl) {
     links.push({
-      label: { en: 'GitHub', id: 'GitHub' },
+      label: { en: 'Source Code', id: 'Source Code' },
       href: project.repoUrl,
       kind: 'secondary',
     });
@@ -106,6 +108,88 @@ export function getProjectLinks(project: ProjectItem): ProjectLink[] {
  * Sorting is automatic (newest `createdAt` first), and both `/` and `/projects` update automatically.
  */
 export const projects: ProjectItem[] = [
+  {
+    id: 'klyra',
+    title: 'Klyra — Client-Side Image Metadata Scrubber & Privacy Auditor',
+    category: 'security',
+    categoryLabel: 'Web & Security / Privacy Tools',
+    badge: {
+      en: '100% Client-Side · Lossless',
+      id: '100% Client-Side · Lossless',
+    },
+    context: {
+      en: 'Browser-Memory EXIF/XMP/IPTC Scrubber & GPS Auditor',
+      id: 'Audit & Pembersih Metadata Foto Tanpa Upload Server',
+    },
+    description: {
+      en: 'A privacy-focused web application to audit and remove hidden photo metadata (GPS coordinates, camera/phone model, capture timestamps, and EXIF/XMP/IPTC tags) directly in browser memory without uploading files to any server and without degrading image quality (lossless binary strip). Includes an interactive GPS location map and batch .ZIP download.',
+      id: 'Aplikasi web untuk mengaudit dan menghapus data tersembunyi pada foto (koordinat GPS, jenis kamera/HP, waktu pengambilan, dan tag EXIF/XMP/IPTC) langsung di memori browser tanpa mengunggah foto ke server mana pun dan tanpa mengurangi kualitas gambar (lossless binary strip). Dilengkapi peta lokasi GPS interaktif dan fitur unduh batch .ZIP.',
+    },
+    demoNoteTitle: {
+      en: 'Demo Guide',
+      id: 'Panduan Demo',
+    },
+    demoNote: {
+      en: 'Runs 100% in your browser with zero server uploads. No test photo handy? Click the "Coba Foto Contoh" (Try Sample Photo) button on the app page to instantly view GPS location detection and the metadata scrubbing flow.',
+      id: 'Berjalan 100% di browser tanpa upload ke server. Tidak punya foto uji coba? Klik tombol Coba Foto Contoh di halaman aplikasi untuk langsung melihat deteksi lokasi GPS dan proses pembersihannya.',
+    },
+    highlights: [
+      {
+        en: 'Lossless binary ArrayBuffer parser and scrubber removing EXIF, XMP, and IPTC blocks entirely in browser memory.',
+        id: 'Parser dan pembersih biner ArrayBuffer lossless yang menghapus blok EXIF, XMP, dan IPTC langsung di memori browser.',
+      },
+      {
+        en: 'Interactive Leaflet GPS map preview for detected coordinates plus one-click batch .ZIP download via JSZip.',
+        id: 'Pratinjau peta lokasi GPS interaktif dengan Leaflet serta unduh massal format .ZIP via JSZip.',
+      },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Binary ArrayBuffer Parser', 'Leaflet', 'JSZip'],
+    featured: true,
+    liveUrl: 'https://klyra-wipe.vercel.app/',
+    repoUrl: 'https://github.com/ucup1127/metawipe',
+    createdAt: '2026-12-04',
+  },
+  {
+    id: 'zirla',
+    title: 'Zirla — Local LAN Messenger & Secret Messaging App',
+    category: 'mobile',
+    categoryLabel: 'Web & Communication / Security',
+    badge: {
+      en: 'PWA + Android APK',
+      id: 'PWA + APK Android',
+    },
+    context: {
+      en: 'Zero-Internet LAN Peer-to-Peer & Secret Messaging',
+      id: 'Komunikasi Lokal & Pesan Rahasia Tanpa Internet',
+    },
+    description: {
+      en: 'A lightweight progressive web app (PWA) for secret messaging and local communication without relying on a public internet connection, utilizing a fast, private peer-to-peer / local network architecture ready to use directly from the browser or mobile devices.',
+      id: 'Aplikasi komunikasi ringan berbasis web (PWA) untuk berkirim pesan rahasia dan komunikasi lokal tanpa bergantung pada koneksi internet publik, memanfaatkan arsitektur komunikasi peer-to-peer / lokal yang cepat, privat, dan siap digunakan langsung dari browser maupun perangkat mobile.',
+    },
+    highlights: [
+      {
+        en: 'Direct WebRTC peer-to-peer chat, group rooms, voice calls, and push-to-talk walkie-talkie over local networks.',
+        id: 'Chat langsung peer-to-peer WebRTC, grup chat, voice call, dan fitur walkie-talkie di jaringan lokal.',
+      },
+      {
+        en: 'Zero-internet QR code handshake, local IndexedDB persistence, client-side crypto, and installable Android APK.',
+        id: 'Pairing QR code tanpa internet, penyimpanan lokal IndexedDB, enkripsi sisi klien, dan tersedia dalam bentuk APK Android.',
+      },
+    ],
+    stack: ['Next.js', 'TypeScript', 'WebRTC / Local Network', 'PWA'],
+    featured: true,
+    liveUrl: 'https://zirla.vercel.app/',
+    extraLinks: [
+      {
+        label: { en: 'Download APK', id: 'Unduh APK' },
+        href: '/downloads/Zirla.apk',
+        kind: 'download',
+        download: true,
+      },
+    ],
+    repoUrl: 'https://github.com/ucup1127/zirla',
+    createdAt: '2026-12-03',
+  },
   {
     id: 'aegis-vault',
     title: 'Aegis Vault — Zero-Knowledge Personal Document Vault',
@@ -123,9 +207,13 @@ export const projects: ProjectItem[] = [
       en: 'A zero-knowledge digital document vault powered by client-side encryption (PBKDF2 key derivation + AES-256-GCM via Web Crypto API) and TOTP-based 2FA. All file and document title encryption and decryption happens entirely in browser memory before touching the server, ensuring neither the server nor the database can ever read your documents.',
       id: 'Aplikasi brankas penyimpanan dokumen digital berbasis arsitektur Zero-Knowledge dan enkripsi client-side (PBKDF2 key derivation + AES-256-GCM via Web Crypto API) dengan autentikasi 2FA berbasis TOTP. Seluruh proses enkripsi dan dekripsi file maupun judul dokumen dilakukan sepenuhnya di memori browser sebelum menyentuh server, sehingga server maupun database tidak pernah bisa membaca isi dokumen.',
     },
+    demoNoteTitle: {
+      en: 'Demo Guide (?demo=1 Sandbox)',
+      id: 'Panduan Demo (Sandbox ?demo=1)',
+    },
     demoNote: {
-      en: 'Available in Portfolio Sandbox mode (?demo=1) running 100% client-side (browser session storage) without touching the production database. Click Auto-Fill Credentials on the login demo card to auto-populate the Master Passphrase and 8-digit OTP code, then upload files, preview PDFs/images, and inspect activity logs.',
-      id: 'Tersedia dalam mode Portfolio Sandbox (?demo=1) yang berjalan 100% di sisi klien (browser session storage) tanpa menyentuh database produksi. Klik tombol Auto-Fill Credentials pada kartu demo di halaman login untuk mengisi Master Passphrase dan kode OTP 8-digit otomatis, lalu coba unggah, pratinjau PDF/gambar, dan cek log aktivitas.',
+      en: 'Available in Portfolio Sandbox mode (?demo=1) running 100% client-side (browser session storage) without touching the production database. Click Auto-Fill Credentials on the Sandbox Demo card on the login page to populate the Master Passphrase and 8-digit OTP code, then upload files, preview PDFs/images, and inspect activity logs.',
+      id: 'Tersedia dalam mode Portfolio Sandbox (?demo=1) yang berjalan 100% di sisi klien (browser session storage) tanpa menyentuh database produksi. Klik tombol Auto-Fill Credentials pada kartu Sandbox Demo di halaman login untuk mengisi Master Passphrase dan kode OTP 8-digit otomatis, lalu coba unggah, pratinjau PDF/gambar, dan cek log aktivitas.',
     },
     highlights: [
       {
@@ -148,24 +236,32 @@ export const projects: ProjectItem[] = [
     featured: true,
     liveUrl: 'https://aegis.luthfiyusuf.me/?demo=1',
     repoUrl: 'https://github.com/ucup1127/aegis-vault',
-    createdAt: '2026-12-03',
+    createdAt: '2026-12-02',
   },
   {
     id: 'nexa-lang',
-    title: 'Nexa Lang (.ngpk) — Ngapak-Syntax Programming Language & Tooling',
+    title: 'Nexa Lang (.ngpk) — Ngapak-Syntax Programming Language & Web Playground',
     category: 'language-tools',
     categoryLabel: 'Programming Language & Developer Tools',
     badge: {
-      en: 'CLI · REPL · VS Code Ext',
-      id: 'CLI · REPL · Ekstensi VS Code',
+      en: 'Web Playground · CLI · VS Code',
+      id: 'Web Playground · CLI · VS Code',
     },
     context: {
-      en: 'Experimental Language & Developer Tooling',
-      id: 'Bahasa Pemrograman Eksperimental & Tooling',
+      en: 'Experimental Ngapak-Syntax Language & Browser Playground',
+      id: 'Bahasa Pemrograman Dialek Ngapak & Web Playground',
     },
     description: {
-      en: 'An experimental programming language with Javanese Ngapak-dialect syntax (.ngpk file extension) designed to be expressive and easy to learn. Equipped with a CLI interpreter/compiler, interactive REPL mode, and an official Visual Studio Code extension (nexa-lang) for syntax highlighting and code authoring.',
-      id: 'Bahasa pemrograman eksperimental dengan sintaks berbasis bahasa Jawa dialek Ngapak (ekstensi file .ngpk) yang dirancang agar mudah dipelajari dan ekspresif. Dilengkapi dengan interpreter/compiler CLI, mode interaktif REPL, serta ekstensi resmi Visual Studio Code (nexa-lang) untuk syntax highlighting dan dukungan penulisan kode.',
+      en: 'An experimental programming language with Javanese Ngapak-dialect syntax (.ngpk file extension). Equipped with a CLI, interactive REPL mode, official Visual Studio Code extension, and an interactive Web Playground so anyone can write and run Ngapak code directly in the browser without installing anything.',
+      id: 'Bahasa pemrograman eksperimental dengan sintaks berbasis bahasa Jawa dialek Ngapak (ekstensi .ngpk). Dilengkapi dengan CLI, mode interaktif REPL, ekstensi resmi Visual Studio Code, serta Web Playground interaktif sehingga siapa saja bisa langsung menulis dan menjalankan kode Ngapak langsung di browser tanpa instalasi.',
+    },
+    demoNoteTitle: {
+      en: 'Demo Guide (Web Playground)',
+      id: 'Panduan Demo (Web Playground)',
+    },
+    demoNote: {
+      en: 'Click Live Demo to open the Web Playground and run Ngapak-dialect programming language code examples instantaneously in your browser.',
+      id: 'Klik Live Demo untuk membuka Web Playground dan langsung menjalankan contoh kode bahasa pemrograman dialek Ngapak secara instan di browser.',
     },
     highlights: [
       {
@@ -173,14 +269,15 @@ export const projects: ProjectItem[] = [
         id: 'Lexer, parser, dan runtime kustom dengan kata kunci dialek Ngapak serta alur kontrol yang ekspresif.',
       },
       {
-        en: 'Ships with an interactive REPL CLI and distributable .vsix Visual Studio Code extension.',
-        id: 'Hadir lengkap dengan CLI REPL interaktif serta ekstensi Visual Studio Code (.vsix) siap pakai.',
+        en: 'Instant in-browser Web Playground alongside an interactive REPL CLI and official VS Code extension.',
+        id: 'Web Playground instan di browser lengkap dengan CLI REPL interaktif serta ekstensi resmi Visual Studio Code.',
       },
     ],
-    stack: ['Language Design', 'CLI & REPL', 'VS Code Extension (.vsix)'],
+    stack: ['Language Design', 'TypeScript', 'Web Playground', 'CLI & REPL', 'VS Code Extension'],
     featured: true,
+    liveUrl: 'https://nexa-lang.vercel.app/',
     repoUrl: 'https://github.com/ucup1127/nexa-lang',
-    createdAt: '2026-12-02',
+    createdAt: '2026-12-01',
   },
   {
     id: 'mtsmuhbms',
@@ -233,58 +330,6 @@ export const projects: ProjectItem[] = [
     liveUrl: 'https://mtsmuhbms.id',
     repoUrl: 'https://github.com/ucup1127/digital-library-mts',
     createdAt: '2026-08-01',
-  },
-  {
-    id: 'zirla',
-    title: 'Zirla',
-    category: 'mobile',
-    categoryLabel: {
-      en: 'Mobile & P2P',
-      id: 'Mobile & P2P',
-    },
-    badge: {
-      en: 'Web PWA + Android APK',
-      id: 'Web PWA + APK Android',
-    },
-    context: {
-      en: 'Zero-Internet LAN Peer-to-Peer Chat & Voice',
-      id: 'Chat & Panggilan Suara P2P Tanpa Internet (LAN)',
-    },
-    description: {
-      en: 'An offline-first communication app engineered for local networks without internet access — delivering encrypted P2P messaging, group chats, voice calls, and walkie-talkie mode on web and Android.',
-      id: 'Aplikasi komunikasi offline-first untuk jaringan lokal tanpa koneksi internet — menghadirkan pesan P2P terenkripsi, grup chat, panggilan suara, dan mode walkie-talkie di web maupun Android.',
-    },
-    highlights: [
-      {
-        en: 'Direct WebRTC peer-to-peer chat, group rooms, voice calls, and push-to-talk walkie-talkie.',
-        id: 'Chat langsung peer-to-peer WebRTC, grup chat, voice call, dan fitur walkie-talkie.',
-      },
-      {
-        en: 'Zero-internet QR code handshake flow backed by a lightweight local WebSocket signaling server.',
-        id: 'Proses pairing QR code tanpa internet dengan server signaling WebSocket lokal.',
-      },
-      {
-        en: 'Local-first persistence with IndexedDB, client-side Web Crypto, and PIN lock protection.',
-        id: 'Penyimpanan lokal dengan IndexedDB, enkripsi sisi klien Web Crypto, dan kunci PIN.',
-      },
-      {
-        en: 'Available both as an installable PWA and a compiled Android APK.',
-        id: 'Tersedia sebagai PWA web sekaligus file APK Android yang siap dipasang.',
-      },
-    ],
-    stack: ['Next.js 15', 'TypeScript', 'WebRTC', 'IndexedDB', 'Tailwind CSS', 'Android APK'],
-    featured: true,
-    liveUrl: 'https://zirla.vercel.app/',
-    extraLinks: [
-      {
-        label: { en: 'Download APK', id: 'Unduh APK' },
-        href: '/downloads/Zirla.apk',
-        kind: 'download',
-        download: true,
-      },
-    ],
-    repoUrl: 'https://github.com/ucup1127/zirla',
-    createdAt: '2026-06-15',
   },
   {
     id: 'zensi',
@@ -407,12 +452,12 @@ export const projects: ProjectItem[] = [
     liveUrl: 'https://pride-digitalinvitation.vercel.app/',
     extraLinks: [
       {
-        label: { en: 'Frontend', id: 'Frontend' },
+        label: { en: 'Frontend Code', id: 'Source Frontend' },
         href: 'https://github.com/ucup1127/pride-frontend',
         kind: 'secondary',
       },
       {
-        label: { en: 'Backend', id: 'Backend' },
+        label: { en: 'Backend Code', id: 'Source Backend' },
         href: 'https://github.com/ucup1127/pride-backend',
         kind: 'secondary',
       },
